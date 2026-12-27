@@ -26,11 +26,6 @@ app.use(cors({
 
 app.use(express.json({ limit: '10kb' }))
 
-app.use('/api/auth', authRoutes)
-app.use('/api/tickets', ticketsRoutes)
-app.use('/api/users', usersRoutes)
-app.use('/api/cron', cronRoutes)
-
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'success',
@@ -55,6 +50,11 @@ app.get('/api/health/db', async (req, res) => {
     })
   }
 })
+
+app.use('/api/auth', authRoutes)
+app.use('/api/tickets', ticketsRoutes)
+app.use('/api/users', usersRoutes)
+app.use('/api/cron', cronRoutes)
 
 // ROTA NÃO ENCONTRADA
 app.use((req, res) => {
