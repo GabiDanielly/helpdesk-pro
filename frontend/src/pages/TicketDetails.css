@@ -1,0 +1,248 @@
+
+.ticket-details-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.back-link {
+  color: #315caa;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.ticket-number {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.details-header h1 {
+  color: #17243b;
+  font-size: 26px;
+  margin: 8px 0;
+}
+
+.details-header p {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+}
+
+.details-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.details-card h3 {
+  color: #17243b;
+  font-size: 16px;
+  margin: 0 0 22px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.detail-item:last-child {
+  margin-bottom: 0;
+}
+
+.detail-item span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.detail-item strong {
+  color: #17243b;
+  font-size: 14px;
+}
+
+.description-card p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.history-dot {
+  width: 10px;
+  height: 10px;
+  background: #315caa;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.history-item strong {
+  color: #17243b;
+  font-size: 14px;
+}
+
+.history-item p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 6px 0 0;
+}
+.details-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 20px 0;
+}
+
+.details-actions button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.details-actions button:hover {
+  background: #1d4ed8;
+}
+.history-meta {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+
+/* Conversa do chamado */
+
+.conversation-card {
+  margin-top: 24px;
+}
+
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.empty-messages {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.message-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.message-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.message-header strong {
+  color: #172b4d;
+  font-size: 14px;
+}
+
+.message-header span {
+  background: #dbeafe;
+  color: #2563eb;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.message-item p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-item small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.message-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message-form label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.message-form select,
+.message-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dbe1ea;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.message-form select:focus,
+.message-form textarea:focus {
+  border-color: #2563eb;
+}
+
+.message-form textarea {
+  resize: vertical;
+}
+
+.message-form button {
+  align-self: flex-end;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.message-form button:hover {
+  background: #1d4ed8;
+}
+
+.message-form button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}

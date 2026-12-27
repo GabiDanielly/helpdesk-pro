@@ -1,0 +1,199 @@
+
+.cancellation-panel {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.cancellation-panel-header {
+  margin-bottom: 24px;
+}
+
+.cancellation-panel-header h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  color: #263449;
+}
+
+.cancellation-panel-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.cancellation-empty {
+  padding: 45px 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.cancellation-empty h3 {
+  margin: 0 0 10px;
+  color: #374151;
+}
+
+.cancellation-empty p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.cancellation-request-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cancellation-request-card {
+  padding: 22px;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.cancellation-request-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.cancellation-request-header h3 {
+  margin: 7px 0 0;
+  color: #263449;
+  font-size: 18px;
+}
+
+.cancellation-ticket-number {
+  color: #315caa;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cancellation-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cancellation-status.pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.cancellation-request-info {
+  padding: 14px;
+  background: #f9fafb;
+  border-radius: 7px;
+}
+
+.cancellation-request-info p {
+  margin: 5px 0;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+.cancellation-reason {
+  margin-top: 18px;
+}
+
+.cancellation-reason strong,
+.cancellation-review label {
+  display: block;
+  margin-bottom: 8px;
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cancellation-reason p {
+  margin: 0;
+  padding: 14px;
+  color: #4b5563;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 7px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cancellation-review {
+  margin-top: 22px;
+}
+
+.cancellation-review textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.cancellation-review textarea:focus {
+  outline: none;
+  border-color: #315caa;
+  box-shadow: 0 0 0 2px rgba(49, 92, 170, 0.12);
+}
+
+.cancellation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.cancellation-actions button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancellation-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.approve-button {
+  background: #15803d;
+}
+
+.approve-button:hover {
+  background: #166534;
+}
+
+.reject-button {
+  background: #b91c1c;
+}
+
+.reject-button:hover {
+  background: #991b1b;
+}
+
+.cancellation-alert {
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.cancellation-alert.error {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.cancellation-alert.success {
+  color: #166534;
+  background: #dcfce7;
+}

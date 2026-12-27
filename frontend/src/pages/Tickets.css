@@ -1,0 +1,320 @@
+
+.page-content {
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  color: #1f2937;
+}
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.page-header p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.tickets-panel {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.tickets-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tickets-toolbar input,
+.tickets-toolbar select {
+  padding: 11px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.tickets-toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table-container th,
+.table-container td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.table-container th {
+  color: #6b7280;
+  font-weight: 600;
+  background: #f9fafb;
+}
+
+.priority-badge,
+.status-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.priority-badge.baixa {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.priority-badge.média {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.priority-badge.alta {
+  color: #c2410c;
+  background: #ffedd5;
+}
+
+.priority-badge.urgente {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.status-badge.open {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.status-badge.in-progress {
+  color: #6d28d9;
+  background: #ede9fe;
+}
+
+.status-badge.resolved {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.status-badge.waiting {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.empty-results {
+  padding: 28px !important;
+  color: #6b7280;
+  text-align: center;
+}
+
+.tickets-footer {
+  padding-top: 18px;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .page-content {
+    padding: 20px;
+  }
+
+  .tickets-toolbar {
+    flex-direction: column;
+  }
+}
+
+
+/* Links da tabela de chamados */
+.ticket-link {
+  text-decoration: none;
+  transition: color 0.2s ease;
+  cursor: pointer;
+}
+
+.ticket-number-link {
+  color: #315caa;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.ticket-title-link {
+  color: #263449;
+  font-weight: 500;
+}
+
+.ticket-number-link:hover,
+.ticket-title-link:hover {
+  color: #4779d0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+.tickets-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tickets-tabs button {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 16px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tickets-tabs button:hover {
+  color: #315caa;
+}
+
+.tickets-tabs button.active {
+  color: #315caa;
+  border-bottom-color: #315caa;
+}
+/* ==============================
+   SOLICITAÇÃO DE CANCELAMENTO
+============================== */
+
+.cancellation-card {
+  margin-top: 24px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.cancellation-card h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #263449;
+}
+
+.cancellation-card p {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cancellation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cancellation-form textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.cancellation-form textarea:focus {
+  outline: none;
+  border-color: #315caa;
+  box-shadow: 0 0 0 2px rgba(49, 92, 170, 0.12);
+}
+
+.cancellation-form button {
+  align-self: flex-start;
+  padding: 11px 18px;
+  color: #fff;
+  background: #b91c1c;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancellation-form button:hover {
+  background: #991b1b;
+}
+
+.cancellation-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Histórico das solicitações */
+
+.cancellation-history {
+  margin-top: 22px;
+}
+
+.cancellation-item {
+  margin-top: 12px;
+  padding: 16px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.cancellation-item p {
+  margin: 8px 0;
+}
+
+.cancellation-item strong {
+  color: #374151;
+}
+
+.cancellation-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cancellation-status.pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.cancellation-status.approved {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.cancellation-status.rejected {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.status-badge.cancelled {
+  color: #991b1b;
+  background: #fee2e2;
+}
