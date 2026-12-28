@@ -1,4 +1,4 @@
-
+import { useState } from 'react'
 import './Sidebar.css'
 import { NavLink } from 'react-router-dom'
 import type { AuthUser } from '../services/api'
@@ -13,6 +13,8 @@ function Sidebar({ user, onLogout }: Props) {
   const isSupport = user.role === 'SUPPORT'
   const canReviewCancellations = isAdmin || isSupport
 
+  const [menuOpen, setMenuOpen] = useState(false)
+
   const roleNames: Record<string, string> = {
     ADMIN: 'Administrador',
     SUPPORT: 'Equipe de suporte',
@@ -20,11 +22,26 @@ function Sidebar({ user, onLogout }: Props) {
   }
 
   return (
-    <aside className="sidebar">
+    <aside
+      className={`sidebar ${menuOpen ? 'open' : ''}`}
+      onClick={(event) => {
+        // fecha o menu ao escolher uma página
+        if ((event.target as HTMLElement).closest('a')) setMenuOpen(false)
+      }}
+    >
       <div className="sidebar-brand">
         <h2>HelpDesk Pro</h2>
         <span>Central de Suporte</span>
       </div>
+
+      <button
+        type="button"
+        className="menu-toggle"
+        aria-expanded={menuOpen}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? 'Fechar' : 'Menu'}
+      </button>
 
       <nav className="sidebar-nav">
         <p className="nav-label">MENU PRINCIPAL</p>
