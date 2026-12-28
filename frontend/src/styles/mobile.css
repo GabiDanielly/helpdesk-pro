@@ -1,26 +1,48 @@
 /* Ajustes para celular e tablet. No computador nada muda. */
-.menu-toggle { display: none; }
+.bottom-bar { display: none; }
 
 @media (max-width: 800px) {
   .dashboard-layout { flex-direction: column; }
   .dashboard-layout > :not(.sidebar) { flex: none; width: 100%; min-width: 0; }
 
-  /* menu recolhível no topo */
-  .sidebar {
-    width: 100%; min-height: 0; padding: 14px 16px;
-    flex-direction: row; flex-wrap: wrap; align-items: center;
-    justify-content: space-between;
-  }
+  /* topo só com a marca; navegação na barra inferior */
+  .sidebar { width: 100%; min-height: 0; padding: 14px 16px; }
   .sidebar-brand { margin: 0; }
-  .menu-toggle {
-    display: block; min-height: 44px; padding: 0 18px; border-radius: 8px;
-    border: 1px solid #344159; background: #202f49; color: #fff;
-    font-weight: 600; cursor: pointer;
+  .sidebar-nav, .sidebar-user { display: none; }
+  .dashboard-layout { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+  .bottom-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    position: fixed; left: 10px; right: 10px; z-index: 900;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #17243b; border-radius: 14px; padding: 4px;
+    box-shadow: 0 6px 20px rgba(23, 36, 59, 0.3);
   }
-  .sidebar-nav, .sidebar-user { display: none; width: 100%; }
-  .sidebar.open .sidebar-nav, .sidebar.open .sidebar-user { display: flex; }
-  .sidebar.open .sidebar-nav { margin-top: 8px; }
-  .sidebar.open .sidebar-user { margin-top: 18px; overflow-wrap: anywhere; }
+  .bottom-bar > * {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; height: 56px; border: 0; border-radius: 10px; background: none;
+    color: #aab5c8; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .bottom-bar a.active, .bottom-bar button[aria-expanded="true"] {
+    color: #fff; background: #315caa;
+  }
+
+  /* painel do botão Perfil */
+  .sidebar.open .sidebar-nav, .sidebar.open .sidebar-user {
+    display: flex; position: fixed; left: 10px; right: 10px; z-index: 899; background: #17243b;
+    padding: 12px 16px;
+  }
+  .sidebar.open .sidebar-user {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px)); height: 190px; overflow-wrap: anywhere;
+  }
+  .sidebar.open .sidebar-nav {
+    bottom: calc(274px + env(safe-area-inset-bottom, 0px)); border-radius: 16px 16px 0 0;
+    max-height: calc(100dvh - 284px - env(safe-area-inset-bottom, 0px)); overflow-y: auto; gap: 4px;
+  }
+  /* Início, Chamados e Novo já estão na barra */
+  .sidebar-nav > .nav-label:first-child,
+  .sidebar-nav > a[href="/"], .sidebar-nav > a[href="/chamados"],
+  .sidebar-nav > a[href="/novo-chamado"] { display: none; }
 
   .page-content, .dashboard-content { padding: 16px; }
   .page-header h1, .dashboard-header h1, .details-header h1 { font-size: 23px; }
@@ -38,6 +60,14 @@
   .details-header > * { max-width: 100%; }
   .details-header > span { align-self: flex-start; }
   .details-card select { width: 100%; min-height: 44px; }
+
+  /* Meu perfil */
+  .profile-page { padding: 16px; min-width: 0; }
+  .profile-card { padding: 16px; }
+  .profile-info-grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-info-item { overflow-wrap: anywhere; }
+  .profile-form-group input { width: 100%; font-size: 16px; }
+  .profile-form-actions button { width: 100%; }
 
   /* tabelas viram cartões */
   .tickets-panel table, .tickets-panel tbody, .tickets-panel tr,

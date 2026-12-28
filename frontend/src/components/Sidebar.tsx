@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import './Sidebar.css'
 import { NavLink } from 'react-router-dom'
@@ -6,6 +7,24 @@ import type { AuthUser } from '../services/api'
 type Props = {
   user: AuthUser
   onLogout: () => void
+}
+
+function BarIcon({ d }: { d: string }) {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={d} />
+    </svg>
+  )
 }
 
 function Sidebar({ user, onLogout }: Props) {
@@ -34,14 +53,6 @@ function Sidebar({ user, onLogout }: Props) {
         <span>Central de Suporte</span>
       </div>
 
-      <button
-        type="button"
-        className="menu-toggle"
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        {menuOpen ? 'Fechar' : 'Menu'}
-      </button>
 
       <nav className="sidebar-nav">
         <p className="nav-label">MENU PRINCIPAL</p>
@@ -103,6 +114,17 @@ function Sidebar({ user, onLogout }: Props) {
             </NavLink>
           </>
         )}
+
+        <p className="nav-label">CONTA</p>
+
+        <NavLink
+          to="/perfil"
+          className={({ isActive }) =>
+            `nav-item ${isActive ? 'active' : ''}`
+          }
+        >
+          Meu perfil
+        </NavLink>
       </nav>
 
       <div className="sidebar-user">
@@ -137,6 +159,29 @@ function Sidebar({ user, onLogout }: Props) {
 </button>
 
       </div>
+      {/* barra inferior: aparece só no celular */}
+      <nav className="bottom-bar" aria-label="Navegação principal">
+        <NavLink to="/" end>
+          <BarIcon d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" />
+          Início
+        </NavLink>
+        <NavLink to="/chamados">
+          <BarIcon d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM13 8v1M13 11.5v1M13 15v1" />
+          Chamados
+        </NavLink>
+        <NavLink to="/novo-chamado">
+          <BarIcon d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v8M8 12h8" />
+          Novo
+        </NavLink>
+                <button
+          type="button"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <BarIcon d="M4 6h16M4 12h16M4 18h16" />
+          Menu
+        </button>
+      </nav>
     </aside>
   )
 }

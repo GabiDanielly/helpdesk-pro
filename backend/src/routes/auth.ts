@@ -19,7 +19,6 @@ const loginIpLimiter = databaseRateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 20,
   keyGenerator: (req) => ipKeyGenerator(req.ip || ''),
-
   message: 'Muitas tentativas. Tente novamente mais tarde.',
 })
 
@@ -421,6 +420,113 @@ router.post('/login-demo', demoLoginLimiter, async (req, res) => {
     })
   }
 })
+
+// ==============================
+// ALTERAR A PRÓPRIA SENHA
+// ==============================
+
+router.patch(
+  '/change-password',
+  authenticateToken,
+  async (req, res) => {
+    try {
+      const authReq = req as AuthRequest
+      const user = authReq.user!
+
+      const { currentPassword, newPassword } = req.body ?? {}
+
+      if (
+        typeof currentPassword !== 'string' ||
+        typeof newPassword !== 'string' ||
+        !currentPassword ||
+        !newPassword
+      ) {
+        return res.status(400).json({
+          status: 'error',
+          message: 'Informe a senha atual e a nova senha.',
+        })
+      }
+
+      if (
+        newPassword.length < 8 ||
+        Buffer.byteLength(newPassword, 'utf8') > 72
+      ) {
+        return res.status(400).json({
+          status: 'error',
+          message: 'A nova senha deve ter pelo menos 8 caracteres e no máximo 72 bytes.',
+        })
+      }
+
+      const result = await pool.query(
+        `
+        SELECT password_hash
+        FROM users
+        WHERE id = $1
+          AND demo_id IS NOT DISTINCT FROM $2
+          AND is_active = TRUE
+        LIMIT 1
+        `,
+        [user.userId, user.demoId]
+      )
+
+      if (result.rows.length === 0) {
+        return res.status(401).json({
+          status: 'error',
+          message: 'Usuário não encontrado ou inativo.',
+        })
+      }
+
+      const passwordMatches = await bcrypt.compare(
+        currentPassword,
+        result.rows[0].password_hash
+      )
+
+      if (!passwordMatches) {
+        return res.status(401).json({
+          status: 'error',
+          message: 'A senha atual está incorreta.',
+        })
+      }
+
+      const samePassword = await bcrypt.compare(
+        newPassword,
+        result.rows[0].password_hash
+      )
+
+      if (samePassword) {
+        return res.status(400).json({
+          status: 'error',
+          message: 'A nova senha deve ser diferente da senha atual.',
+        })
+      }
+
+      const newPasswordHash = await bcrypt.hash(newPassword, 12)
+
+      await pool.query(
+        `
+        UPDATE users
+        SET password_hash = $1
+        WHERE id = $2
+          AND demo_id IS NOT DISTINCT FROM $3
+          AND is_active = TRUE
+        `,
+        [newPasswordHash, user.userId, user.demoId]
+      )
+
+      return res.status(200).json({
+        status: 'success',
+        message: 'Senha alterada com sucesso.',
+      })
+    } catch (error) {
+      console.error('Erro ao alterar senha:', error)
+
+      return res.status(500).json({
+        status: 'error',
+        message: 'Não foi possível alterar a senha.',
+      })
+    }
+  }
+)
 
 // ==============================
 // VALIDAR SESSÃO ATUAL

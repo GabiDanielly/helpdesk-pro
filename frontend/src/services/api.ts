@@ -38,6 +38,7 @@ export function getSession(): AuthSession | null {
     return null
   }
 }
+
 export async function validateSession(): Promise<AuthUser | null> {
   const session = getSession()
 
@@ -67,7 +68,6 @@ export function logout() {
   localStorage.removeItem(TOKEN_KEY)
   localStorage.removeItem(USER_KEY)
 }
-
 
 function saveSession(data: {
   token: string
@@ -119,6 +119,24 @@ export async function loginDemo(
 
   return data
 }
+
+// ==============================
+// ALTERAR A PRÓPRIA SENHA
+// ==============================
+
+export async function changePassword(data: {
+  currentPassword: string
+  newPassword: string
+}) {
+  return request<{
+    status: string
+    message: string
+  }>('/auth/change-password', {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  })
+}
+
 // ==============================
 // TIPOS
 // ==============================
@@ -228,7 +246,6 @@ export type ApiTicketDetails = ApiTicket & {
 // FUNÇÃO BASE DE REQUISIÇÕES
 // ==============================
 
-
 async function request<T>(
   endpoint: string,
   options?: RequestInit
@@ -244,7 +261,6 @@ async function request<T>(
     },
   })
 
-  // Tenta interpretar a resposta como JSON
   let data: any = null
 
   try {
@@ -254,7 +270,6 @@ async function request<T>(
     data = null
   }
 
-  // Sessão inválida ou expirada
   if (
     response.status === 401 &&
     endpoint !== '/auth/login'
@@ -263,7 +278,6 @@ async function request<T>(
     window.location.href = '/login'
   }
 
-  // Demonstração expirada
   if (
     response.status === 410 &&
     endpoint === '/auth/login-demo'
@@ -273,7 +287,6 @@ async function request<T>(
     window.location.href = '/login'
   }
 
-  // Qualquer resposta de erro deve gerar uma exceção
   if (!response.ok) {
     throw new Error(
       data?.message ||
@@ -283,8 +296,6 @@ async function request<T>(
 
   return data as T
 }
-
-
 
 // ==============================
 // TRADUÇÕES
@@ -365,6 +376,26 @@ export async function updateUser(
   }>(`/users/${id}`, {
     method: 'PATCH',
     body: JSON.stringify(user),
+  })
+}
+
+// ==============================
+// REDEFINIR SENHA DE OUTRO USUÁRIO
+// ==============================
+
+export async function resetUserPassword(
+  id: string,
+  data: {
+    newPassword: string
+    confirmPassword: string
+  }
+) {
+  return request<{
+    status: string
+    message: string
+  }>(`/users/${id}/reset-password`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
   })
 }
 

@@ -178,7 +178,8 @@
 }
 
 .edit-user-button,
-.toggle-user-button {
+.toggle-user-button,
+.reset-user-password-button {
   border: 1px solid #dce2eb;
   background: white;
   color: #315caa;
@@ -187,10 +188,19 @@
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
 
 .edit-user-button:hover {
   background: #edf3ff;
+}
+
+.reset-user-password-button {
+  color: #59677c;
+}
+
+.reset-user-password-button:hover {
+  background: #f0f3f8;
 }
 
 .toggle-user-button {
@@ -257,6 +267,11 @@
   cursor: pointer;
 }
 
+.close-modal-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .user-modal form {
   display: flex;
   flex-direction: column;
@@ -302,7 +317,99 @@
   background: #f5f6f8;
 }
 
+.cancel-user-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .save-user-button:disabled {
   opacity: 0.65;
   cursor: not-allowed;
+}
+
+/* Modal de redefinição de senha */
+
+.reset-password-modal {
+  max-width: 440px;
+}
+
+.reset-password-error {
+  margin: 12px 0 0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.reset-password-modal .user-modal-header strong {
+  color: #39465a;
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+  .users-panel {
+    overflow: hidden;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .users-panel table {
+    min-width: 760px;
+  }
+}
+
+@media (max-width: 600px) {
+  .users-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-user-button {
+    width: 100%;
+  }
+
+  .user-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .user-stat-card {
+    padding: 17px 19px;
+  }
+
+  .users-panel {
+    padding: 15px;
+  }
+
+  .users-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .users-toolbar span {
+    white-space: normal;
+  }
+
+  .user-modal-overlay {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .user-modal {
+    padding: 22px 18px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  .user-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .user-modal-actions button {
+    width: 100%;
+  }
 }

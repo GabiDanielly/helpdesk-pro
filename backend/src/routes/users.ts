@@ -9,7 +9,6 @@ import {
 import type { PoolClient } from 'pg'
 import { checkDemoQuota } from '../utils/demoQuota'
 
-
 const router = Router()
 
 const validRoles = ['ADMIN', 'SUPPORT', 'REQUESTER']
@@ -64,7 +63,6 @@ router.get(
 // CADASTRAR USUÁRIO
 // Somente ADMIN
 // ==============================
-
 
 router.post(
   '/',
@@ -237,6 +235,104 @@ router.post(
   }
 )
 
+// ==============================
+// REDEFINIR SENHA DE OUTRO USUÁRIO
+// Somente ADMIN
+// ==============================
+
+router.patch(
+  '/:id/reset-password',
+  authenticateToken,
+  authorizeRoles('ADMIN'),
+  async (req, res) => {
+    try {
+      const { id } = req.params
+      const { newPassword, confirmPassword } = req.body ?? {}
+      const demoId = req.user!.demoId
+      const currentUserId = String(req.user!.userId)
+
+      if (
+        typeof newPassword !== 'string' ||
+        typeof confirmPassword !== 'string' ||
+        !newPassword ||
+        !confirmPassword
+      ) {
+        return res.status(400).json({
+          status: 'error',
+          message: 'Informe e confirme a nova senha.',
+        })
+      }
+
+      if (
+        newPassword.length < 8 ||
+        Buffer.byteLength(newPassword, 'utf8') > 72
+      ) {
+        return res.status(400).json({
+          status: 'error',
+          message: 'A senha deve ter pelo menos 8 caracteres e no máximo 72 bytes.',
+        })
+      }
+
+      if (newPassword !== confirmPassword) {
+        return res.status(400).json({
+          status: 'error',
+          message: 'A confirmação da senha não corresponde.',
+        })
+      }
+
+      if (String(id) === currentUserId) {
+        return res.status(403).json({
+          status: 'error',
+          message: 'Para alterar sua própria senha, utilize a opção de alteração de senha do perfil.',
+        })
+      }
+
+      const userResult = await pool.query(
+        `
+        SELECT id
+        FROM users
+        WHERE id = $1
+          AND demo_id IS NOT DISTINCT FROM $2
+        LIMIT 1
+        `,
+        [id, demoId]
+      )
+
+      if (userResult.rows.length === 0) {
+        return res.status(404).json({
+          status: 'error',
+          message: 'Usuário não encontrado neste ambiente.',
+        })
+      }
+
+      const passwordHash = await bcrypt.hash(newPassword, 12)
+
+      await pool.query(
+        `
+        UPDATE users
+        SET
+          password_hash = $1,
+          updated_at = NOW()
+        WHERE id = $2
+          AND demo_id IS NOT DISTINCT FROM $3
+        `,
+        [passwordHash, id, demoId]
+      )
+
+      return res.status(200).json({
+        status: 'success',
+        message: 'Senha do usuário redefinida com sucesso.',
+      })
+    } catch (error) {
+      console.error('Erro ao redefinir senha:', error)
+
+      return res.status(500).json({
+        status: 'error',
+        message: 'Não foi possível redefinir a senha.',
+      })
+    }
+  }
+)
 
 // ==============================
 // EDITAR USUÁRIO

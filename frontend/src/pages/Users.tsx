@@ -4,6 +4,7 @@ import {
   getUsers,
   createUser,
   updateUser,
+  resetUserPassword,
   type ApiUser,
 } from '../services/api'
 import './Users.css'
@@ -23,11 +24,21 @@ type UserForm = {
 
 type UserFilter = 'todos' | 'ativos' | 'inativos'
 
+type ResetPasswordForm = {
+  newPassword: string
+  confirmPassword: string
+}
+
 const emptyForm: UserForm = {
   name: '',
   email: '',
   password: '',
   role: 'REQUESTER',
+}
+
+const emptyResetForm: ResetPasswordForm = {
+  newPassword: '',
+  confirmPassword: '',
 }
 
 function Users() {
@@ -40,6 +51,12 @@ function Users() {
   const [modalOpen, setModalOpen] = useState(false)
   const [editingUser, setEditingUser] = useState<ApiUser | null>(null)
   const [form, setForm] = useState<UserForm>(emptyForm)
+
+  const [resetUser, setResetUser] = useState<ApiUser | null>(null)
+  const [resetForm, setResetForm] =
+    useState<ResetPasswordForm>(emptyResetForm)
+  const [savingReset, setSavingReset] = useState(false)
+  const [resetError, setResetError] = useState('')
 
   async function loadUsers() {
     try {
@@ -76,6 +93,66 @@ function Users() {
       role: user.role,
     })
     setModalOpen(true)
+  }
+
+  function openResetPassword(user: ApiUser) {
+    setResetUser(user)
+    setResetForm(emptyResetForm)
+    setResetError('')
+  }
+
+  function closeResetPassword() {
+    if (savingReset) return
+
+    setResetUser(null)
+    setResetForm(emptyResetForm)
+    setResetError('')
+  }
+
+  async function handleResetPassword(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault()
+
+    if (!resetUser) return
+
+    if (resetForm.newPassword.length < 8) {
+      setResetError('A nova senha deve ter pelo menos 8 caracteres.')
+      return
+    }
+
+    if (new TextEncoder().encode(resetForm.newPassword).length > 72) {
+      setResetError('A nova senha não pode ultrapassar 72 bytes.')
+      return
+    }
+
+    if (resetForm.newPassword !== resetForm.confirmPassword) {
+      setResetError('A confirmação da senha não corresponde.')
+      return
+    }
+
+    try {
+      setSavingReset(true)
+      setResetError('')
+
+      const result = await resetUserPassword(resetUser.id, {
+        newPassword: resetForm.newPassword,
+        confirmPassword: resetForm.confirmPassword,
+      })
+
+      alert(result.message || 'Senha redefinida com sucesso.')
+
+      setResetUser(null)
+      setResetForm(emptyResetForm)
+    } catch (error) {
+      setResetError(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível redefinir a senha.'
+      )
+    } finally {
+      setSavingReset(false)
+    }
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -269,6 +346,14 @@ function Users() {
 
                         <button
                           type="button"
+                          className="reset-user-password-button"
+                          onClick={() => openResetPassword(user)}
+                        >
+                          Redefinir senha
+                        </button>
+
+                        <button
+                          type="button"
                           className="toggle-user-button"
                           onClick={() => handleToggleStatus(user)}
                         >
@@ -386,6 +471,103 @@ function Users() {
                   disabled={saving}
                 >
                   {saving ? 'Salvando...' : 'Salvar usuário'}
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
+
+      {resetUser && (
+        <div className="user-modal-overlay">
+          <section
+            className="user-modal reset-password-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="reset-password-title"
+          >
+            <div className="user-modal-header">
+              <div>
+                <h2 id="reset-password-title">Redefinir senha</h2>
+                <p>
+                  Defina uma nova senha para <strong>{resetUser.name}</strong>.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="close-modal-button"
+                onClick={closeResetPassword}
+                disabled={savingReset}
+                aria-label="Fechar"
+              >
+                ×
+              </button>
+            </div>
+
+            <form onSubmit={handleResetPassword}>
+              <label htmlFor="reset-new-password">Nova senha</label>
+              <input
+                id="reset-new-password"
+                type="password"
+                required
+                minLength={8}
+                maxLength={72}
+                autoComplete="new-password"
+                value={resetForm.newPassword}
+                onChange={(event) => {
+                  setResetForm({
+                    ...resetForm,
+                    newPassword: event.target.value,
+                  })
+                  setResetError('')
+                }}
+                placeholder="Mínimo de 8 caracteres"
+              />
+
+              <label htmlFor="reset-confirm-password">
+                Confirmar nova senha
+              </label>
+              <input
+                id="reset-confirm-password"
+                type="password"
+                required
+                minLength={8}
+                maxLength={72}
+                autoComplete="new-password"
+                value={resetForm.confirmPassword}
+                onChange={(event) => {
+                  setResetForm({
+                    ...resetForm,
+                    confirmPassword: event.target.value,
+                  })
+                  setResetError('')
+                }}
+                placeholder="Digite a senha novamente"
+              />
+
+              {resetError && (
+                <p className="reset-password-error" role="alert">
+                  {resetError}
+                </p>
+              )}
+
+              <div className="user-modal-actions">
+                <button
+                  type="button"
+                  className="cancel-user-button"
+                  onClick={closeResetPassword}
+                  disabled={savingReset}
+                >
+                  Cancelar
+                </button>
+
+                <button
+                  type="submit"
+                  className="save-user-button"
+                  disabled={savingReset}
+                >
+                  {savingReset ? 'Redefinindo...' : 'Redefinir senha'}
                 </button>
               </div>
             </form>

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react'
 import {
   BrowserRouter,
@@ -13,6 +14,7 @@ import NewTicket from './pages/NewTicket'
 import Users from './pages/Users'
 import TicketDetails from './pages/TicketDetails'
 import CancellationRequests from './pages/CancellationRequests'
+import Profile from './pages/Profile'
 import Login from './pages/Login'
 
 import {
@@ -21,7 +23,6 @@ import {
   logout,
   type AuthUser,
 } from './services/api'
-
 
 function AppContent() {
   const [user, setUser] = useState<AuthUser | null>(null)
@@ -74,6 +75,7 @@ function AppContent() {
         <Route path="/chamados" element={<Tickets />} />
         <Route path="/novo-chamado" element={<NewTicket />} />
         <Route path="/chamados/:id" element={<TicketDetails />} />
+        <Route path="/perfil" element={<Profile user={user} />} />
 
         {user.role === 'ADMIN' && (
           <Route path="/usuarios" element={<Users />} />
@@ -94,6 +96,7 @@ function AppContent() {
     </div>
   )
 }
+
 function App() {
   return (
     <BrowserRouter>
