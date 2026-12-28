@@ -1,9 +1,8 @@
-
 {
+  "regions": ["gru1"],
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
   "crons": [
-    {
-      "path": "/api/cron/cleanup-demos",
-      "schedule": "0 5 * * *"
-    }
+    { "path": "/api/cron/cleanup-demos", "schedule": "0 5 * * *" }
   ]
 }
+
